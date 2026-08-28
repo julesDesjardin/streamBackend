@@ -36,30 +36,30 @@ def reloadWcif(compId):
 
 
 events = {
-    '333': ('3x3', 4),
-    '222': ('2x2', 3),
-    '444': ('4x4', 3),
-    '555': ('5x5', 2),
-    '666': ('6x6', 1),
-    '777': ('7x7', 1),
-    '333bf': ('3BLD', 2),
-    '333fm': ('FMC', 1),
-    '333oh': ('OH', 3),
-    'clock': ('Clock', 2),
-    'minx': ('Megaminx', 2),
-    'pyram': ('Pyraminx', 3),
-    'skewb': ('Skewb', 3),
-    'sq1': ('Square-1', 2),
-    '444bf': ('4BLD', 1),
-    '555bf': ('5BLD', 1),
-    '333mbf': ('Multi', 1)
+    '333': '3x3',
+    '222': '2x2',
+    '444': '4x4',
+    '555': '5x5',
+    '666': '6x6',
+    '777': '7x7',
+    '333bf': '3BLD',
+    '333fm': 'FMC',
+    '333oh': 'OH',
+    'clock': 'Clock',
+    'minx': 'Megaminx',
+    'pyram': 'Pyraminx',
+    'skewb': 'Skewb',
+    'sq1': 'Square-1',
+    '444bf': '4BLD',
+    '555bf': '5BLD',
+    '333mbf': 'Multi'
 }
 
 
 def getTexts(activity):
     eventId = activity.split("-")[0]
     if eventId in events:
-        return (events[eventId][0], f'Round {activity.split("-")[1][1:]}', f'Group {activity.split("-")[2][1:]}')
+        return (events[eventId], f'Round {activity.split("-")[1][1:]}', f'Group {activity.split("-")[2][1:]}')
 
     match activity.split("-")[1]:
         case 'checkin':

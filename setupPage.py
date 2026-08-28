@@ -3,7 +3,7 @@ import utils
 from FlaskServer import post_payload, with_dependency
 
 
-def setupPageRoutes(app, obs, companion):
+def setupPageRoutes(app, obs, companion, interface):
     """Register setupPage routes on the Flask app."""
 
     scheduleIndices = {
@@ -61,3 +61,29 @@ def setupPageRoutes(app, obs, companion):
         companion.setButton(companion.Page.SETUP, row[room], 5, nextGroup)
 
         return {"room": room, "increment": increment}
+
+    @app.route("/fetch", methods=["POST"])
+    @post_payload
+    @with_dependency(companion=companion, interface=interface)
+    def fetchCompetitors(payload, companion, interface):
+        print("Received fetch")
+
+        companion.setButton(companion.Page.SETUP, 1, 4, 'Fetch ongoing', color="#FF9100")
+        activity = groupsMain[scheduleIndices["main"]][0]
+        event = activity.split("-")[0]
+        round = activity.split("-")[1][1:]
+        group = activity.split("-")[2][1:]
+
+        competitors = interface.getCompetitors(event, round, group)
+        print(competitors)
+        print(len(competitors))
+        for row in range(2):
+            for col in range(8):
+                i = 8 * row + col
+                if i < len(competitors):
+                    competitor = competitors[i]
+                    companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, competitor[0], competitor[1])
+                else:
+                    companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, "", "#000000")
+
+        companion.setButton(companion.Page.SETUP, 1, 4, 'Fetch OK', color="#097C09")

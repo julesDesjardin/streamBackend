@@ -1,4 +1,3 @@
-from obsws_python import ReqClient
 import requests
 from enum import IntEnum
 
@@ -8,15 +7,13 @@ class CompanionHandler:
         CROP_PTZ = 1
         CROP_PTZ_CHOOSE_STATION = 2
         OTHER = 3
-        SET_COMPETITOR_FINAL = 4
-        SET_STATION_FINAL = 5
-        STATION_FINAL_RECAP = 6
-        COMPETITOR_RECAP = 7
-        SETUP = 8
-        CHOOSE_COMPETITOR = 9
-        CHOOSE_STATION_FINAL = 10
-        CHOOSE_STATION = 11
-        MAIN = 12
+        COMPETITOR_RECAP = 4
+        FINALS = 5
+        SETUP = 6
+        CHOOSE_COMPETITOR = 7
+        CHOOSE_STATION_FINAL = 8
+        CHOOSE_STATION = 9
+        MAIN = 10
 
     def __init__(self, ip, port):
 
