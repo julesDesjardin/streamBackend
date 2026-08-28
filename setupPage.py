@@ -68,7 +68,7 @@ def setupPageRoutes(app, obs, companion, interface):
     def fetchCompetitors(payload, companion, interface):
         print("Received fetch")
 
-        companion.setButton(companion.Page.SETUP, 1, 4, 'Fetch ongoing', color="#FF9100")
+        companion.setButton(companion.Page.SETUP, 0, 4, color="#FF9100")
         activity = groupsMain[scheduleIndices["main"]][0]
         event = activity.split("-")[0]
         round = activity.split("-")[1][1:]
@@ -86,4 +86,14 @@ def setupPageRoutes(app, obs, companion, interface):
                 else:
                     companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, "", "#000000")
 
-        companion.setButton(companion.Page.SETUP, 1, 4, 'Fetch OK', color="#097C09")
+        companion.setButton(companion.Page.SETUP, 0, 4, color="#000000")
+
+    @app.route("/reload", methods=["POST"])
+    @post_payload
+    @with_dependency(companion=companion, interface=interface)
+    def reloadWCIF(payload, companion, interface):
+        print("Received reload")
+
+        companion.setButton(companion.Page.SETUP, 1, 4, color="#FF9100")
+        interface.reloadWCIF()
+        companion.setButton(companion.Page.SETUP, 1, 4, color="#000000")

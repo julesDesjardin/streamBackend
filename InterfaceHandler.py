@@ -19,3 +19,7 @@ class InterfaceHandler:
         response = requests.get(url)
         print(response.json().get("result"))
         return response.json().get("result")
+
+    def reloadWCIF(self):
+        requests.post(f"{self.INTERFACE}/reload")
+        return None

@@ -19,10 +19,10 @@ class CompanionHandler:
 
         self.COMPANION = f"http://{ip}:{port}"
 
-    def setButton(self, page, buttonRow, buttonCol, text, color=None):
-        payload = {
-            "text": text,
-        }
+    def setButton(self, page, buttonRow, buttonCol, text=None, color=None):
+        payload = dict()
+        if text is not None:
+            payload["text"] = text
         if color is not None:
             payload["bgcolor"] = color
         print(f'{self.COMPANION}/api/location/{page}/{buttonRow}/{buttonCol}/style')
