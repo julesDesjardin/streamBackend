@@ -23,3 +23,8 @@ class InterfaceHandler:
     def reloadWCIF(self):
         requests.post(f"{self.INTERFACE}/reload")
         return None
+
+    def pressButton(self, cam, button):
+        payload = {"camera": cam - 1, "buttonId": button}
+        requests.post(f'{self.INTERFACE}/button', json=payload)
+        return None

@@ -1,7 +1,7 @@
 from FlaskServer import post_payload, with_dependency
 
 
-def mainPageRoutes(app, obs):
+def mainPageRoutes(app, obs, ptz):
     """Register mainPage routes on the Flask app."""
 
     @app.route("/setCamSource", methods=["POST"])
@@ -61,3 +61,15 @@ def mainPageRoutes(app, obs):
         obs.obsApi.set_current_program_scene(f"Scene_{scene}")
 
         return {"scene": scene}
+
+    @app.route("/resetPTZ", methods=["POST"])
+    @post_payload
+    @with_dependency(ptz=ptz)
+    def resetPTZ(payload, ptz):
+        cam = payload.get("cam")
+        if cam is None:
+            return {"error": "Missing 'cam' parameter"}
+        if cam not in [1, 2]:
+            return {"error": "Invalid 'cam' parameter. Must be 1 or 2"}
+        ptz.setPreset(cam, 0)
+        return {"cam": cam}

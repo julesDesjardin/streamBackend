@@ -83,8 +83,10 @@ def setupPageRoutes(app, obs, companion, interface):
                 if i < len(competitors):
                     competitor = competitors[i]
                     companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, competitor[0], competitor[1])
+                    companion.setButton(companion.Page.CHOOSE_COMPETITOR, row, col, competitor[0], competitor[1])
                 else:
                     companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, "", "#000000")
+                    companion.setButton(companion.Page.CHOOSE_COMPETITOR, row, col, "", "#000000")
 
         companion.setButton(companion.Page.SETUP, 0, 4, color="#000000")
 
