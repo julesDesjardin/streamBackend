@@ -6,7 +6,7 @@ class PTZHandler:
     def __init__(self):
         self.cams = ['192.168.1.28', '192.168.1.29']
         self.ports = [5678, 5678]
-        self.timeout = 3.0
+        self.timeout = 10.0
 
     def setPreset(self, cam, preset):
         camAddress = self.cams[cam - 1]
