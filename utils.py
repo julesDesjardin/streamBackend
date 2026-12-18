@@ -1,3 +1,4 @@
+import socket
 from unittest import case
 import urllib.request
 import json
@@ -72,3 +73,24 @@ def getTexts(activity):
             return ('Dropoff multi', '', '')
         case _:
             return ('', '', '')
+
+
+def recall_command(preset: int) -> bytes:
+    """VISCA Memory Recall: 81 01 04 3F 02 pp FF"""
+    if not 0 <= preset <= 127:
+        raise ValueError("preset must be between 0 and 127")
+    return bytes([0x81, 0x01, 0x04, 0x3F, 0x02, preset, 0xFF])
+
+
+def check_reply(reply: bytes) -> bool:
+    """Return True on completion, False on ACK or unrelated data."""
+    # A TCP read may contain several messages, each ending with FF
+    for msg in reply.split(b"\xff"):
+        if len(msg) < 2 or msg[0] & 0xF0 != 0x90:
+            continue
+        kind = msg[1] & 0xF0
+        if kind == 0x60:
+            raise RuntimeError(f"camera returned VISCA error: {msg.hex(' ')} ff")
+        if kind == 0x50:
+            return True
+    return False
