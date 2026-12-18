@@ -8,18 +8,21 @@ from setupPage import setupPageRoutes
 from stationPage import stationPageRoutes
 from competitorPage import competitorPageRoutes
 
+OVERHEADS_IP = "192.168.1.31"
+
 
 def main():
     flaskServerInst = FlaskServer()
-    obs = OBSHandler()
+    obsLocal = OBSHandler("localhost")
+    obsOverheads = OBSHandler(OVERHEADS_IP)
     companion = CompanionHandler("127.0.0.1", 8000)
     interface = InterfaceHandler("127.0.0.1", 5001, 1, [1, 2])
     ptz = PTZHandler()
 
     # Register feature routes
-    mainPageRoutes(flaskServerInst.app, obs, ptz)
-    setupPageRoutes(flaskServerInst.app, obs, companion, interface)
-    stationPageRoutes(flaskServerInst.app, obs, interface, ptz)
+    mainPageRoutes(flaskServerInst.app, obsLocal, obsOverheads, ptz)
+    setupPageRoutes(flaskServerInst.app, obsLocal, companion, interface)
+    stationPageRoutes(flaskServerInst.app, obsLocal, interface, ptz)
     competitorPageRoutes(flaskServerInst.app, interface)
 
     flaskServerInst.run()

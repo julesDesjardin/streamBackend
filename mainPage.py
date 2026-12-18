@@ -1,12 +1,13 @@
 from FlaskServer import post_payload, with_dependency
+import time
 
 
-def mainPageRoutes(app, obs, ptz):
+def mainPageRoutes(app, obsLocal, obsOverheads, ptz):
     """Register mainPage routes on the Flask app."""
 
     @app.route("/setCamSource", methods=["POST"])
     @post_payload
-    @with_dependency(obs=obs)
+    @with_dependency(obs=obsLocal)
     def setCamSource(payload, obs):
         print("Received setCamSource")
         cam = payload.get("cam")
@@ -31,7 +32,7 @@ def mainPageRoutes(app, obs, ptz):
 
     @app.route("/setScene", methods=["POST"])
     @post_payload
-    @with_dependency(obs=obs)
+    @with_dependency(obs=obsLocal)
     def setScene(payload, obs):
         scene = payload.get("scene")
         print("Received setScene")
@@ -73,3 +74,17 @@ def mainPageRoutes(app, obs, ptz):
             return {"error": "Invalid 'cam' parameter. Must be 1 or 2"}
         ptz.setPreset(cam, 0)
         return {"cam": cam}
+
+    @app.route("/resetOverheads", methods=["POST"])
+    @post_payload
+    @with_dependency(obs=obsOverheads)
+    def resetOverheads(payload, obs):
+        cameras = ['Video Capture Device', 'Video Capture Device 2', 'Video Capture Device 3', 'Video Capture Device 4']
+        for camera in cameras:
+            obs.toggleCamera(camera)
+            time.sleep(0.1)
+        time.sleep(1)  # Wait for a second before toggling back on
+        for camera in cameras:
+            obs.toggleCamera(camera)
+            time.sleep(0.1)
+        return {"status": "Overhead cameras reset successfully"}

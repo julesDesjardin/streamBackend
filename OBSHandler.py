@@ -2,9 +2,9 @@ from obsws_python import ReqClient
 
 
 class OBSHandler:
-    def __init__(self):
+    def __init__(self, host):
         self.obsApi = ReqClient(
-            host="localhost",
+            host=host,
             port=4455,
             password=""
         )
@@ -26,3 +26,6 @@ class OBSHandler:
                     item_id=item["sceneItemId"],
                     enabled=visible
                 )
+
+    def toggleCamera(self, camera_name):
+        self.obsApi.press_input_properties_button(camera_name, "activate")
