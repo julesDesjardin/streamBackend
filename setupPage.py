@@ -11,7 +11,9 @@ def setupPageRoutes(app, obs, companion, interface):
         "side": 0
     }
 
-    COMP_ID = "FrenchChampionship2026"
+    COMP_ID = "PalaisOpen2026"
+
+    LOCAL_REGION = ['FR']
 
     groupsMain, groupsSide, wcif = utils.reloadWcif(COMP_ID)
 
@@ -23,6 +25,11 @@ def setupPageRoutes(app, obs, companion, interface):
         "main": 2,
         "side": 3
     }
+
+    seedings = [
+        [7, 5, 3, 1, 2, 4, 6, 8],
+        [15, 13, 11, 9, 10, 12, 14, 16]
+    ]
 
     @app.route("/updateSchedule", methods=["POST"])
     @post_payload
@@ -77,9 +84,16 @@ def setupPageRoutes(app, obs, companion, interface):
         competitors = interface.getCompetitors(event, round, group)
         print(competitors)
         print(len(competitors))
+
+        localCompetitors = sorted(competitors, key=lambda x: (x[3] not in LOCAL_REGION, x[2]))
+        print(localCompetitors)
+
+        buttons = []
         for row in range(2):
             for col in range(8):
                 i = 8 * row + col
+
+                # Choose competitor
                 if i < len(competitors):
                     competitor = competitors[i]
                     companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, competitor[0], competitor[1])
@@ -88,7 +102,19 @@ def setupPageRoutes(app, obs, companion, interface):
                     companion.setButton(companion.Page.COMPETITOR_RECAP, row, col, "", "#000000")
                     companion.setButton(companion.Page.CHOOSE_COMPETITOR, row, col, "", "#000000")
 
+                # Choose competitor final
+                seeding = seedings[row][col] - 1
+                if seeding < len(localCompetitors):
+                    competitor = localCompetitors[seeding]
+                    companion.setButton(companion.Page.CHOOSE_STATION_FINAL, row, col, f'{1 + 4 * row + (col % 4)}\n{competitor[0]}', competitor[1])
+                    buttons.append(competitors.index(competitor))
+                else:
+                    companion.setButton(companion.Page.CHOOSE_STATION_FINAL, row, col, "", "#000000")
+                    buttons.append(100)  # 100 is the "no competitor" button
+
         companion.setButton(companion.Page.SETUP, 0, 4, color="#000000")
+        print(buttons)
+        companion.setValue("buttons", buttons)
 
     @app.route("/reload", methods=["POST"])
     @post_payload

@@ -17,8 +17,8 @@ def competitorPageRoutes(app, interface):
             return {"error": "Invalid 'cam' parameter. Must be 1 or 2"}
         if button is None:
             return {"error": "Missing 'button' parameter"}
-        if button not in range(16):
-            return {"error": "Invalid 'button' parameter. Must be between 0 and 15"}
+        if button not in range(32):
+            return {"error": "Invalid 'button' parameter. Must be between 0 and 31"}
 
         print(f"Setting camera {cam} to competitor {button}")
 

@@ -29,3 +29,7 @@ class CompanionHandler:
         print(payload)
         requests.post(f'{self.COMPANION}/api/location/{page}/{buttonRow}/{buttonCol}/style',
                       json=payload)
+
+    def setValue(self, variable, value):
+        print(f'{self.COMPANION}/api/custom-variable/{variable}/value')
+        requests.post(f'{self.COMPANION}/api/custom-variable/{variable}/value', json=value)

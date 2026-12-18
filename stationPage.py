@@ -1,7 +1,7 @@
 from FlaskServer import post_payload, with_dependency
 
 
-def stationPageRoutes(app, obs, ptz):
+def stationPageRoutes(app, obs, interface, ptz):
     """Register stationPage routes on the Flask app."""
 
     overheadIds = [
@@ -11,12 +11,13 @@ def stationPageRoutes(app, obs, ptz):
 
     @app.route("/chooseStation", methods=["POST"])
     @post_payload
-    @with_dependency(obs=obs)
-    def chooseStation(payload, obs):
+    @with_dependency(obs=obs, interface=interface, ptz=ptz)
+    def chooseStation(payload, obs, interface, ptz):
         print("Received chooseStation")
         cam = payload.get("cam")
         stage = payload.get("stage")
         station = payload.get("station")
+        button = payload.get("button")
         if cam is None:
             return {"error": "Missing 'cam' parameter"}
         if cam not in [1, 2]:
@@ -42,4 +43,8 @@ def stationPageRoutes(app, obs, ptz):
             obs.setSourceVisibility(f"Source_Overhead{cam}", f"Source_Overhead{overhead}", overhead == overheadId)
             obs.setSourceVisibility(f"Source_Display{cam}", f"Source_Display{cam}{overhead}", overhead == overheadId)
 
-        return {"cam": cam, "stage": stage, "station": station}
+        if button is None:
+            print(f"Not a final, not setting competitor")
+            return {"cam": cam, "stage": stage, "station": station}
+
+        interface.pressButton(cam, button)

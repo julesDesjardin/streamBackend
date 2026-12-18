@@ -13,13 +13,13 @@ def main():
     flaskServerInst = FlaskServer()
     obs = OBSHandler()
     companion = CompanionHandler("127.0.0.1", 8000)
-    interface = InterfaceHandler("127.0.0.1", 5001, 1, [1, 4])
+    interface = InterfaceHandler("127.0.0.1", 5001, 1, [1, 2])
     ptz = PTZHandler()
 
     # Register feature routes
     mainPageRoutes(flaskServerInst.app, obs, ptz)
     setupPageRoutes(flaskServerInst.app, obs, companion, interface)
-    stationPageRoutes(flaskServerInst.app, obs, ptz)
+    stationPageRoutes(flaskServerInst.app, obs, interface, ptz)
     competitorPageRoutes(flaskServerInst.app, interface)
 
     flaskServerInst.run()

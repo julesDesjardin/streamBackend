@@ -20,7 +20,7 @@ def reloadWcif(compId):
             groupsMain.append((child['activityCode'], child['startTime']))
     groupsMain.sort(key=lambda x: x[1])
 
-    for activity in wcif['schedule']['venues'][0]['rooms'][2]['activities']:
+    for activity in wcif['schedule']['venues'][0]['rooms'][0]['activities']:
         toEnter = []
         if len(activity['childActivities']) == 0:
             toEnter.append(activity)
